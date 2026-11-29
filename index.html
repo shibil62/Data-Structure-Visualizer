@@ -6,7 +6,7 @@
 <title>Data Structures Visualizer</title>
 <style>
 :root{--bg:#1f1e1d;--bn:#2b2a28;--ba:#17335a;--ta:#6aa8ff;--bw:#4a3512;--tw:#f0b44a;--bs:#16301c;--ts:#4cc468;--bd:#44201f;--td:#f27b73;--t1:#faf9f5;--tn:#faf9f5;--t2:#c2c0b6;--t3:#85837a;--bo:rgba(250,249,245,.32);--ln:rgba(250,249,245,.14);--mono:ui-monospace,"SF Mono",Menlo,Consolas,"Cascadia Mono",monospace;--sans:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-html{scroll-padding-top:env(safe-area-inset-top,0px);background:var(--bg)}
+html{scroll-padding-top:env(safe-area-inset-top,0px);background:var(--bg);overflow-x:hidden}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--t1);font-family:var(--sans);font-size:14px;line-height:1.5;-webkit-text-size-adjust:100%}
 button{font:inherit;color:var(--t1);background:transparent;border:1px solid rgba(250,249,245,.22);border-radius:8px;padding:8px 14px;font-weight:500;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:40px}
@@ -31,6 +31,7 @@ h1{font-size:20px;font-weight:600;margin:0 0 4px}
 .view{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:28px;align-items:start}
 .dg{position:sticky;top:16px}
 svg.d{display:block;width:100%;height:auto}
+.view>*{min-width:0}
 #cap{margin:6px 0 0;font-size:14px;line-height:1.5}
 .code{font-family:var(--mono);background:var(--bn);border-radius:8px;padding:8px 0;margin-bottom:12px;overflow:auto}
 .ln{display:flex;padding:0 10px;min-width:max-content}
@@ -38,20 +39,28 @@ svg.d{display:block;width:100%;height:auto}
 .ln span{white-space:pre}
 .ln.on{background:var(--ba);color:var(--ta);font-weight:500}
 .cm{color:var(--t3)}
-.row{display:flex;align-items:center;gap:8px}
+.row{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
 #pos{margin-left:auto;font-size:13px;color:var(--t2)}
 .cases{display:grid;gap:8px;margin-top:10px}
 footer{margin-top:36px;padding-top:14px;border-top:1px solid var(--ln);font-size:12px;color:var(--t3);text-align:center}
 @media (max-width:900px){
-.app{grid-template-columns:1fr}
+.app{grid-template-columns:minmax(0,1fr)}
 .side{position:static;max-height:none;border-right:0;border-bottom:1px solid var(--ln);padding:12px 14px}
 .bar{margin-bottom:0}
 .mb{display:inline-flex}
 nav{display:none;margin-top:10px}
 nav.open{display:block}
 main{padding:14px 14px 32px}
-.view{grid-template-columns:1fr;gap:12px}
+.view{grid-template-columns:minmax(0,1fr);gap:12px}
 .dg{top:0;background:var(--bg);z-index:5;padding:6px 0 8px;border-bottom:1px solid var(--ln)}
+svg.d{max-height:34vh;margin:0 auto}
+#cap{text-align:center}
+.row button{flex:1;padding:8px 10px}
+.row #reset{flex:0 0 52px}
+#pos{flex-basis:100%;text-align:center;margin:2px 0 0}
+.cases{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+.cases button{min-width:0;padding:8px 6px;font-size:13px;line-height:1.25}
+footer{margin-top:24px}
 }
 </style>
 </head>
