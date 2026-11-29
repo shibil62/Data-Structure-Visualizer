@@ -280,6 +280,46 @@ else if(m=='nf')o={cnt:3,ptr:s<1?-1:(s<=3?1:2),ban:s>=7?'The node does not exist
 else o={cnt:1,pn:s>=1?'ptr = NULL':'',ban:s>=3?'List is empty: No deletion is made':''};
 return RD(o);}
 
+function OB(l,t,y){return BX(10,y,360,36,'n')+Tx(22,y+18,l,12,'var(--t3)',400,'start')+(t?'<text x="84" y="'+(y+18)+'" dominant-baseline="central" font-size="14" font-weight="500" font-family="var(--mono)" fill="var(--t1)">'+t+'</text>':'');}
+function r16(m,s){var h='',cnt=m=='empty'?0:3,vs=[10,20,30],p=-1,pn=false,out='';
+if(m=='full'){p=s<2?-1:(s<=3?0:(s<=5?1:(s<=9?2:(s<=12?1:(s<=15?0:-1)))));pn=s>=16;out=s>=15?'30 20 10':(s>=12?'30 20':(s>=9?'30':''));}
+else if(s>=2)out='List is empty';
+for(var i=0;i<cnt;i++)h+=DN(XD[i],50,i==0?NUL:DOT,vs[i],i==cnt-1?NUL:DOT,'n');
+for(var k=0;k<cnt-1;k++)h+=A(XD[k]+66,64,XD[k+1]-2,64)+A(XD[k+1]+10,76,XD[k]+78,76);
+if(cnt>0)h+=L(26,106,44,'HEAD','a')+A(48,104,48,92);else h+=L(26,50,44,'HEAD','a')+A(72,61,110,61)+Tx(118,61,'NULL',13,'var(--td)',500,'start');
+if(p>=0){var c=XD[p]+38;h+=L(c-18,6,36,'PTR','w')+A(c,28,c,48);}
+if(pn)h+=L(270,6,88,'PTR = NULL','w');
+return h+OB('Output',out,140)+LG(10,190);}
+function r17(m,s){var h='',cnt=m=='empty'?0:3,vs=[15,42,27],p=-1,pn=false,mx='',out='';
+if(m=='full'){p=s<3?-1:(s<=6?1:(s<=9?2:-1));pn=s>=10;mx=s>=6?'42':(s>=2?'15':'');out=s>=12?'Largest element = 42':'';}
+else if(s>=2)out='List is empty';
+for(var i=0;i<cnt;i++){h+=N(X3[i],50,vs[i],i==cnt-1?NUL:DOT,'n');if(i<cnt-1)h+=A(X3[i]+62,70,X3[i+1]-2,70);}
+if(cnt>0)h+=L(8,110,50,'HEAD','a')+A(33,108,33,92);else h+=L(26,50,44,'HEAD','a')+A(72,61,110,61)+Tx(118,61,'NULL',13,'var(--td)',500,'start');
+if(p>=0){var c=X3[p]+40;h+=L(c-18,6,36,'PTR','w')+A(c,28,c,48);}
+if(pn)h+=L(190,6,88,'PTR = NULL','w');
+if(mx)h+=L(296,6,74,'MAX = '+mx,'n');
+return h+OB('Output',out,140)+LG(10,190);}
+function r18(m,s){var h='',ws=['the','cat','the'],p=s<2?-1:(s<=5?0:(s<=8?1:(s<=12?2:-1))),cn=s>=12?2:(s>=5?1:(s>=1?0:-1)),rt=s>=15?'2':'';
+for(var i=0;i<3;i++){h+=N(X3[i],50,ws[i],i==2?NUL:DOT,'n');if(i<2)h+=A(X3[i]+62,70,X3[i+1]-2,70);}
+h+=L(8,110,50,'HEAD','a')+A(33,108,33,92)+L(116,110,160,'TARGET_WORD = \u201Cthe\u201D','n');
+if(p>=0){var c=X3[p]+40;h+=L(c-18,6,36,'PTR','w')+A(c,28,c,48);}
+if(s>=13)h+=L(190,6,88,'PTR = NULL','w');
+if(cn>=0)h+=L(296,6,74,'COUNT = '+cn,'n');
+return h+OB('Returned',rt,140)+LG(10,190);}
+function r19(m,s){var h='',e1=m=='e1',e2=m=='e2',p=-1,j=false,d=false;
+if(m=='both'){p=s<3?-1:(s<=4?0:(s<=6?1:2));j=s>=9;d=s>=10;}else if(e1)d=s>=2;else d=s>=3;
+var f=d?'s':'n',x2=[14,112],v2=[40,50];
+if(!e1){for(var i=0;i<3;i++){h+=N(X3[i],40,V3[i],(i==2&&!j)?'NULL':DOT,f);if(i<2)h+=A(X3[i]+62,60,X3[i+1]-2,60);}
+h+=L(8,96,50,'HEAD1',(d&&!e2)?'s':'a')+A(33,94,33,82);}
+else h+=L(8,96,50,'HEAD1','a')+A(60,107,100,107)+Tx(106,107,'NULL',13,'var(--td)',500,'start');
+if(!e2){for(var k=0;k<2;k++){h+=N(x2[k],140,v2[k],k==1?'NULL':DOT,f);if(k<1)h+=A(x2[k]+62,160,x2[k+1]-2,160);}
+h+=L(8,192,50,'HEAD2','a')+A(33,190,33,182);}
+else h+=L(8,192,50,'HEAD2','a')+A(60,203,100,203)+Tx(106,203,'NULL',13,'var(--td)',500,'start');
+if(p>=0){var c=X3[p]+40;h+=L(c-18,6,36,'PTR','w')+A(c,28,c,38);}
+if(j)h+=P('M272 82 L272 112 L90 112 L90 138');
+if(d)h+=L(250,192,110,e1?'Return HEAD2':'Return HEAD1','s');
+return h;}
+
 var M=[
 {id:'stack-push',g:'Stack',t:'Push',vb:'0 0 380 256',r:r11,fs:12.5,lh:1.75,cols:3,
 lines:['new = (struct node*) malloc(sizeof(struct node))','If (new == NULL) then','    Print "Memory overflow, no insertion"','Else','    new->data = item','    new->link = TOP','    TOP = new','EndIf'],
@@ -312,6 +352,20 @@ empty:[[[],'Start'],[[1],'HEAD == NULL? Yes, Exit']]}},
 {id:'sll-concat',g:'Linked list',sub:'Singly linked list',t:'Concatenate two lists',vb:'0 0 380 226',r:r4,fs:12.5,lh:1.75,
 lines:['ptr = HEAD1','While (ptr->link != NULL) do:','    ptr = ptr->link','EndWhile','ptr->link = HEAD2','Return HEAD1'],
 D:{main:[[[],'Start: two separate lists'],[[1],'ptr = HEAD1'],[[2],'ptr->link != NULL? Yes'],[[3],'ptr = ptr->link'],[[2],'ptr->link != NULL? Yes'],[[3],'ptr = ptr->link'],[[2,4],'ptr->link != NULL? No, exit loop'],[[5],'ptr->link = HEAD2'],[[6],'Return HEAD1: one joined list']]}},
+{id:'sll-find-largest',g:'Linked list',sub:'Singly linked list',t:'Find largest element',vb:'0 0 380 196',r:r17,fs:12,lh:1.7,cols:2,
+lines:[[0,'Algorithm FindLargest(HEAD)'],[0,'Input: HEAD (pointer to the first node of the singly linked list)'],[0,'Output: Prints and returns the maximum element'],[0,' '],[1,'Start'],[2,'If HEAD == NULL then:'],[21,'    Print "List is empty"',''],[22,'    Exit',''],[3,'Set MAX = HEAD -> data'],[4,'Set PTR = HEAD -> next'],[5,'Repeat while PTR != NULL:'],[51,'    If (PTR -> data > MAX) then:',''],[511,'        MAX = PTR -> data',''],[512,'    End If',''],[52,'    PTR = PTR -> next',''],[6,'Print "Largest element =", MAX'],[7,'Return MAX'],[8,'Stop']],
+modes:[['full','List has nodes'],['empty','Empty list']],
+D:{full:[[[1],'Start'],[[2],'HEAD == NULL? No'],[[3],'MAX = HEAD->data'],[[4],'PTR = HEAD->next'],[[5],'PTR != NULL? Yes'],[[51],'PTR->data > MAX? 42 > 15, Yes'],[[511],'MAX = PTR->data'],[[52],'PTR = PTR->next'],[[5],'PTR != NULL? Yes'],[[51],'PTR->data > MAX? 27 > 42, No'],[[52],'PTR = PTR->next'],[[5],'PTR != NULL? No, loop ends'],[[6],'Print the largest element'],[[7],'Return MAX'],[[8],'Stop']],
+empty:[[[1],'Start'],[[2],'HEAD == NULL? Yes'],[[21],'Print List is empty'],[[22],'Exit']]}},
+{id:'sll-count-word',g:'Linked list',sub:'Singly linked list',t:'Count word occurrences',vb:'0 0 380 196',r:r18,fs:12,lh:1.7,
+lines:[[0,'Algorithm CountWordOccurrences(HEAD, TARGET_WORD)'],[0,'Input: HEAD (pointer to first node), TARGET_WORD (string to search)'],[0,'Output: COUNT (number of times TARGET_WORD appears)'],[0,' '],[1,'Start'],[2,'Set COUNT = 0'],[3,'Set PTR = HEAD'],[4,'Repeat while PTR != NULL:'],[41,'    If strcmp(PTR -> word, TARGET_WORD) == 0 then:',''],[411,'        COUNT = COUNT + 1',''],[412,'    End If',''],[42,'    PTR = PTR -> next',''],[5,'Return COUNT'],[6,'Stop']],
+D:{main:[[[1],'Start: TARGET_WORD is the'],[[2],'COUNT = 0'],[[3],'PTR = HEAD'],[[4],'PTR != NULL? Yes'],[[41],'strcmp(the, the) == 0? Yes'],[[411],'COUNT = COUNT + 1'],[[42],'PTR = PTR->next'],[[4],'PTR != NULL? Yes'],[[41],'strcmp(cat, the) == 0? No'],[[42],'PTR = PTR->next'],[[4],'PTR != NULL? Yes'],[[41],'strcmp(the, the) == 0? Yes'],[[411],'COUNT = COUNT + 1'],[[42],'PTR = PTR->next'],[[4],'PTR != NULL? No, exit loop'],[[5],'Return COUNT'],[[6],'Stop']]}},
+{id:'sll-append-lists',g:'Linked list',sub:'Singly linked list',t:'Append two lists',vb:'0 0 380 226',r:r19,fs:12,lh:1.7,cols:3,
+lines:[[0,'Algorithm AppendLists(HEAD1, HEAD2)'],[0,'Input: HEAD1 (first list), HEAD2 (second list to append at the end of first list)'],[0,'Output: HEAD1 (head of combined list)'],[0,' '],[1,'Start'],[2,'If HEAD1 == NULL then:'],[21,'    Return HEAD2',''],[3,'If HEAD2 == NULL then:'],[31,'    Return HEAD1',''],[4,'Set PTR = HEAD1'],[5,'Repeat while (PTR -> next != NULL):'],[51,'    PTR = PTR -> next',''],[6,'PTR -> next = HEAD2'],[7,'Return HEAD1'],[8,'Stop']],
+modes:[['both','Both lists'],['e1','HEAD1 is NULL'],['e2','HEAD2 is NULL']],
+D:{both:[[[1],'Start'],[[2],'HEAD1 == NULL? No'],[[3],'HEAD2 == NULL? No'],[[4],'PTR = HEAD1'],[[5],'PTR->next != NULL? Yes'],[[51],'PTR = PTR->next'],[[5],'PTR->next != NULL? Yes'],[[51],'PTR = PTR->next'],[[5],'PTR->next != NULL? No, exit loop'],[[6],'PTR->next = HEAD2'],[[7],'Return HEAD1: one joined list'],[[8],'Stop']],
+e1:[[[1],'Start'],[[2],'HEAD1 == NULL? Yes'],[[21],'Return HEAD2']],
+e2:[[[1],'Start'],[[2],'HEAD1 == NULL? No'],[[3],'HEAD2 == NULL? Yes'],[[31],'Return HEAD1']]}},
 {id:'dll-insert-after-key',g:'Linked list',sub:'Doubly linked list',t:'Insert after a key',vb:'0 0 380 216',r:r6,fs:12,lh:1.7,cols:2,
 lines:['ptr = HEADER','While (ptr->DATA != key) and (ptr->RLINK != NULL) do:','    ptr = ptr->RLINK','EndWhile','new = GetNode(NODE)','If (new == NULL) then','    Print "Memory is not available" and Exit','EndIf','If (ptr->RLINK == NULL) then   // Key not found; insert at end','    new->LLINK = ptr','    ptr->RLINK = new','    new->RLINK = NULL','    new->DATA = X','Else                           // Key found; insert in middle','    ptr1 = ptr->RLINK','    new->LLINK = ptr','    new->RLINK = ptr1','    ptr->RLINK = new','    ptr1->LLINK = new','    new->DATA = X','EndIf'],
 modes:[['found','Key found (10)'],['end','Key not found (30)'],['nomem','No memory']],
@@ -349,6 +403,11 @@ D:{mid:[[[],'Start: key = 10'],[[1],'ptr = HEADER->RLINK'],[[2],'ptr == NULL? No
 last:[[[],'Start: key = 20'],[[1],'ptr = HEADER->RLINK'],[[2],'ptr == NULL? No'],[[6],'ptr->DATA != KEY and ptr->RLINK != NULL? Yes'],[[7],'ptr = ptr->RLINK'],[[6,8],'ptr->DATA != KEY? No, exit loop'],[[9],'ptr->DATA == KEY? Yes'],[[10],'ptr1 = ptr->LLINK'],[[11],'ptr2 = ptr->RLINK = NULL'],[[12],'ptr1->RLINK = ptr2'],[[13],'ptr2 != NULL? No, skip'],[[16],'ReturnNode(ptr)'],[[20],'Stop']],
 nf:[[[],'Start: key = 30'],[[1],'ptr = HEADER->RLINK'],[[2],'ptr == NULL? No'],[[6],'ptr->DATA != KEY and ptr->RLINK != NULL? Yes'],[[7],'ptr = ptr->RLINK'],[[6,8],'ptr->RLINK == NULL, exit loop'],[[9],'ptr->DATA == KEY? No, go to Else'],[[18],'Print message'],[[20],'Stop']],
 empty:[[[],'Start: list is empty'],[[1],'ptr = HEADER->RLINK = NULL'],[[2],'ptr == NULL? Yes'],[[3,4],'Print message and Exit']]}},
+{id:'dll-display-reverse',g:'Linked list',sub:'Doubly linked list',t:'Display in reverse',vb:'0 0 380 196',r:r16,fs:12,lh:1.7,cols:2,
+lines:[[0,'Algorithm DisplayReverseDLL(HEAD)'],[0,'Input: HEAD (pointer to the first node of the doubly linked list)'],[0,'Output: Prints elements from last node to first node'],[0,' '],[1,'Start'],[2,'If HEAD == NULL then:'],[21,'    Print "List is empty"',''],[22,'    Exit',''],[3,'Set PTR = HEAD'],[4,'Repeat while (PTR -> next != NULL):     // Traverse to the last node'],[41,'    PTR = PTR -> next',''],[5,'Repeat while (PTR != NULL):             // Traverse backward using prev pointer'],[51,'    Print PTR -> data',''],[52,'    PTR = PTR -> prev',''],[6,'Stop']],
+modes:[['full','List has nodes'],['empty','Empty list']],
+D:{full:[[[1],'Start'],[[2],'HEAD == NULL? No'],[[3],'PTR = HEAD'],[[4],'PTR->next != NULL? Yes'],[[41],'PTR = PTR->next'],[[4],'PTR->next != NULL? Yes'],[[41],'PTR = PTR->next'],[[4],'PTR->next != NULL? No, PTR is on the last node'],[[5],'PTR != NULL? Yes'],[[51],'Print PTR->data'],[[52],'PTR = PTR->prev'],[[5],'PTR != NULL? Yes'],[[51],'Print PTR->data'],[[52],'PTR = PTR->prev'],[[5],'PTR != NULL? Yes'],[[51],'Print PTR->data'],[[52],'PTR = PTR->prev'],[[5],'PTR != NULL? No, loop ends'],[[6],'Stop']],
+empty:[[[1],'Start'],[[2],'HEAD == NULL? Yes'],[[21],'Print List is empty'],[[22],'Exit']]}},
 {id:'cll-insert-pos',g:'Linked list',sub:'Circular linked list',t:'Insert at a position',vb:'0 0 380 220',r:r9,fs:12.5,lh:1.75,cols:2,
 lines:['ptr = LAST->link                    // Start at first node','i = 1','While (i < pos) do:','    ptr = ptr->link','    i = i + 1','EndWhile','new = (struct node*) malloc(sizeof(struct node))','new->data = X','new->link = ptr->link','ptr->link = new'],
 modes:[['p2','pos = 2'],['p1','pos = 1']],
@@ -379,11 +438,11 @@ var sv=$('sv');sv.setAttribute('viewBox',m.vb);sv.setAttribute('aria-label',m.t)
 sv.innerHTML=DEF+m.r(mode,s,stp);
 var cap=$('cap');cap.textContent=stp.c;cap.style.minHeight=(m.ch||24)+'px';
 var c='',first=-1;
-for(var q=0;q<m.lines.length;q++){var l=m.lines[q],n,t;
-if(typeof l==='string'){n=q+1;t=l;}else{n=l[0];t=l[1];}
+for(var q=0;q<m.lines.length;q++){var l=m.lines[q],n,t,lb;
+if(typeof l==='string'){n=q+1;t=l;lb=n;}else{n=l[0];t=l[1];lb=(l.length>2)?l[2]:n;}
 if(n===0){c+='<div class="ln cm"><i></i><span>'+esc(t)+'</span></div>';continue;}
 var on=stp.a.indexOf(n)>=0;if(on&&first<0)first=q;
-c+='<div class="ln'+(on?' on':'')+'" data-q="'+q+'"><i>'+n+'</i><span>'+esc(t)+'</span></div>';}
+c+='<div class="ln'+(on?' on':'')+'" data-q="'+q+'"><i>'+lb+'</i><span>'+esc(t)+'</span></div>';}
 var cb=$('code');cb.style.fontSize=m.fs+'px';cb.style.lineHeight=m.lh;cb.style.maxHeight=m.mh?m.mh+'px':'none';
 cb.innerHTML=c;
 if(m.mh){if(first>=0){var el=cb.querySelector('[data-q="'+first+'"]');if(el)cb.scrollTop=Math.max(0,el.offsetTop-90);}else cb.scrollTop=0;}
